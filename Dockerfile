@@ -15,10 +15,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN useradd -m -s /bin/bash factorio
 
-LABEL maintainer="support@indifferentbroccoli.com" 
-#       name="indifferentbroccoli/projectzomboid-server-docker" \
-#       github="https://github.com/indifferentbroccoli/projectzomboid-server-docker" \
-#       dockerhub="https://hub.docker.com/r/indifferentbroccoli/projectzomboid-server-docker"
+LABEL maintainer="support@indifferentbroccoli.com" \
+    name="indifferentbroccoli/factorio-server-docker" \
+    github="https://github.com/indifferentbroccoli/factorio-server-docker" \
+    dockerhub="https://hub.docker.com/r/indifferentbroccoli/factorio-server-docker"
 
 ENV HOME=/home/factorio
 
