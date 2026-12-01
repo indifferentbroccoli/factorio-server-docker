@@ -1,8 +1,7 @@
 ---
 services:
   factorio:
-    #image: indifferentbroccoli/factorio-server-docker
-    build: .
+    image: indifferentbroccoli/factorio-server-docker
     restart: unless-stopped
     container_name: factorio
     stop_grace_period: 30s
