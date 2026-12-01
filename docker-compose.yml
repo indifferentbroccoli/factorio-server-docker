@@ -1,0 +1,14 @@
+---
+services:
+  factorio:
+    #image: indifferentbroccoli/factorio-server-docker
+    build: .
+    restart: unless-stopped
+    container_name: factorio
+    stop_grace_period: 30s
+    ports:
+      - 34197:34197/udp
+    env_file:
+      - .env.example
+    volumes:
+      - ./server-data:/factorio
