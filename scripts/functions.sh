@@ -126,3 +126,8 @@ create_rotate_backup() {
     create_backup
     rotate_backups
 }
+
+rcon-call() {
+  local args="$1"
+  rcon-cli -c /home/steam/server/rcon.yml "$args"
+}
