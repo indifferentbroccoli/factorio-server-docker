@@ -47,6 +47,7 @@ COPY ./scripts /home/factorio/server/
 COPY branding /branding
 
 RUN mkdir -p /factorio && \
+    chown -R factorio:factorio /factorio && \
     chmod -R 777 /factorio && \
     chmod +x /home/factorio/server/*.sh
 
