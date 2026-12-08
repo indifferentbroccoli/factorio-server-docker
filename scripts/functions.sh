@@ -113,6 +113,22 @@ create_backup() {
     LogInfo "Backup created at $backup_file"
 }
 
+config_rcon() {
+    if [ -z "${RCON_PASSWORD}" ]; then
+        LogError "RCON_PASSWORD is not set. Set it in your environment variables."
+        return 1
+    elif [ "${RCON_PASSWORD}" = "CHANGEME" ]; then
+        LogWarn "RCON_PASSWORD still default, please update."
+    fi
+
+    LogAction "Configuring RCON settings"
+    cat >/home/factorio/server/rcon.yml  <<EOL
+default:
+    address: "127.0.0.1:${RCON_PORT}"
+    password: "${RCON_PASSWORD}"
+EOL
+}
+
 rotate_backups() {
     local backup_count=${BACKUP_COUNT:-5}
     backup_count=$(ls /factorio/backup/${SAVE_NAME}_*.zip 2>/dev/null | wc -l)
