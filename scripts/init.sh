@@ -3,8 +3,6 @@ source "/home/factorio/server/functions.sh"
 
 mkdir -p /factorio/backup
 
-chown -R factorio:factorio /factorio /home/factorio/
-
 cat /branding
 
 if [ ! -f "/factorio/bin/x64/factorio" ]; then
