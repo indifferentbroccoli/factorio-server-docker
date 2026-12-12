@@ -1,11 +1,11 @@
 <!-- markdownlint-disable-next-line -->
 ![marketing_assets_banner](https://github.com/user-attachments/assets/b8b4ae5c-06bb-46a7-8d94-903a04595036)
-<!--[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/factorio-server-docker?style=for-the-badge&color=6aa84f)](https://https://github.com/indifferentbroccoli/factorio-server-docker/blob/main/LICENSE)
+[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/factorio-server-docker?style=for-the-badge&color=6aa84f)](https://https://github.com/indifferentbroccoli/factorio-server-docker/blob/main/LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/indifferentbroccoli/factorio-server-docker?style=for-the-badge&color=6aa84f)](https://https://github.com/indifferentbroccoli/factorio-server-docker/releases)
 [![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/factorio-server-docker?style=for-the-badge&color=6aa84f)](https://https://github.com/indifferentbroccoli/factorio-server-docker)
 [![Discord](https://img.shields.io/discord/798321161082896395?style=for-the-badge&label=Discord&labelColor=5865F2&color=6aa84f)](https://discord.gg/indifferentbroccoli)
 [![Docker Pulls](https://img.shields.io/docker/pulls/indifferentbroccoli/factorio-server-docker?style=for-the-badge&color=6aa84f)](https://hub.docker.com/r/indifferentbroccoli/factorio-server-docker)
--->
+
 Game server hosting
 
 Fast RAM, high-speed internet
@@ -44,6 +44,7 @@ services:
     stop_grace_period: 30s
     ports:
       - 34197:34197/udp
+      - 34198:34198
     env_file:
       - .env.example
     volumes:
@@ -65,6 +66,7 @@ docker run -d \
     --name factorio \
     --stop-timeout 30 \
     -p 34197:34197/udp \
+    -p 34198:34198 \
     --env-file .env \
     -v ./server-data:/factorio \
     indifferentbroccoli/factorio-server-docker
@@ -76,12 +78,21 @@ The following environment variables control server behavior:
 
 | Variable                                          | Default                                                                                       | Info                                                                                                                                                |
 |---------------------------------------------------|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| SAVE_NAME                                         | my_world                                                                                      | Common name of the world save.                                                                                                                      |
-| UPDATE_ON_START                                   | false                                                                                         | If set to false, skips downloading and validating server files from Steam on startup. The server will always be installed if start-server.sh is missing. |
+| SERVER_NAME                                         | Indifferent Broccoli Facotrio Server                                                                                      | Server name in the server browser when public.                                                                                                                      |
+| SERVER_PASSWORD                                                    |                                                                                                                           | Optional: Adds a password to the server.                                                                                                                                                                     |
+| PUBLIC                                                    | false                                                                                                                          | If the server shows on the in game server browser.                                                                                                                                                                    |
+| UPDATE_ON_START                                   | false                                                                                         | If set to false, skips checking for server updates from factorio. The server will always be installed if the game launcher is missing. |
 | SERVER_BRANCH                                     | stable                                                                                        | Version of the game as listed on https://factorio.com/download/archive/                                                                             |
 | DLC_MODS                                          | elevated-rails,quality,recycler,space-age                                                     | DLCs that can be enabled on startup. It is recommended to start a new save if this list changes. `elevated-rails,quality,recycler,space-age`        |
 | MAX_PLAYERS                                       | 0                                                                                             | Number of players that can join the server. Defaults to 0 which is no limit.                                                                        | 
 | BACKUP_COUNT                                      | 5                                                                                             | Number of backups that will be kept on the system.                                                                                                  | 
+| RCON_PORT                                                  | 34198                                                                                              | Port used for rcon connections.                                                                                                                                                       |
+| RCON_PASSWORD                                                           | CHANGEME                                                                                                   | Password used for rcon connections.                                                                                                                                                                                      |
+| FACTORIO_USERNAME                                                                        |                                                                                                            | Username of your factorio account. Needed for updating mods and in game server browser.                                                                                                                                                                                                                         |
+| FACTORIO_TOKEN                                                                                         |                                                                                                            | Token of your factorio account. Needed for updating mods and in game server browser. Can be found under token on https://factorio.com/profile                                                                                                                                                                                                                                                                                                                |
+| UPDATE_MODS_ON_START                                                                                                       | false                                                                                                           | Checks for the latest version of mods that have been added to the mods folder and tries to update them. Requires the Username and Token above.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| UPDATE_IGNORE                                                                                                                           |                                                                                                                 | Will not update mods listed here by the mod folder name. i.e.`UPDATE_IGNORE=boblibrary,bobores`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| AUTO_PAUSE                                                                                                                                        | false                                                                                                                | Sets the server to pause automatically when no one is logged in.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ## Configuration Files
 
@@ -103,4 +114,9 @@ You can build the image from the Dockerfile using the following command:
 docker build -t indifferentbroccoli/factorio-server-docker .
 ```
 
+## Support
 
+For issues and questions:
+* GitHub Issues: [Report an issue](https://github.com/indifferentbroccoli/factorio-server-docker/issues)
+* Game Server Hosting: [indifferentbroccoli.com](https://indifferentbroccoli.com)
+-->
