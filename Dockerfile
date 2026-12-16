@@ -40,9 +40,10 @@ LABEL maintainer="support@indifferentbroccoli.com" \
     github="https://github.com/indifferentbroccoli/factorio-server-docker" \
     dockerhub="https://hub.docker.com/r/indifferentbroccoli/factorio-server-docker"
 
-ENV HOME=/home/factorio
+ENV HOME=/home/factorio \
+    SERVER_DIR=/factorio
 
-COPY ./scripts /home/factorio/server/
+COPY --chown=factorio:factorio ./scripts /home/factorio/server/
 
 COPY branding /branding
 
